@@ -1,0 +1,36 @@
+appId: com.harnessdesk.app
+productName: HarnessDeskApp
+copyright: Copyright © 2026 HarnessDeskApp contributors
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+  - config/update-source.json
+asar: true
+electronDist: .runtime/electron
+extraResources:
+  - from: .runtime
+    to: runtime
+    filter:
+      - 'node/**/*'
+      - 'harness/**/*'
+      - 'runtime-manifest.json'
+      - '!electron{,/**/*}'
+  - from: plugins/desktop-updater
+    to: built-in-plugins/desktop-updater
+  - from: .cache/profile-seed
+    to: profile-seed
+win:
+  executableName: HarnessDeskApp
+  target:
+    - nsis
+  artifactName: HarnessDeskApp-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false

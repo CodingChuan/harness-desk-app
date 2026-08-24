@@ -1,0 +1,7 @@
+interface:
+  display_name: "Repolish Article v1.3 Test"
+  short_description: "Polish full manuscripts with proportionate final checks"
+  default_prompt: "Use $repolish-article v1.3 Test to polish this complete DOCX or LaTeX manuscript and produce clean, comparison, terminology, author-check, and status outputs."
+
+policy:
+  allow_implicit_invocation: false

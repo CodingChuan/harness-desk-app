@@ -1,0 +1,36 @@
+{
+  "name": "harness-desk-app",
+  "version": "1.0.0",
+  "description": "Windows desktop wrapper for DeepSeek Harness",
+  "productName": "HarnessDeskApp",
+  "author": "mengchuanc",
+  "homepage": "https://gitee.com/mengchuanc/harness-desk-app",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "pnpm test:desktop && pnpm test:article-tools",
+    "test:desktop": "vitest run",
+    "test:article-tools": "vitest run --root plugins/article-tools src/artifact-paths.test.ts",
+    "profile:seed": "node scripts/prepare-profile-seed.mjs",
+    "runtime:prepare": "node scripts/prepare-runtime.mjs",
+    "runtime:verify": "node scripts/verify-runtime.mjs",
+    "package:unpacked": "pnpm profile:seed && pnpm build && pnpm runtime:verify && electron-builder --win dir --x64",
+    "package:nsis": "pnpm profile:seed && pnpm build && pnpm runtime:verify && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.1.1-rc.2",
+    "@types/node": "24.10.1",
+    "electron": "43.4.1",
+    "electron-builder": "26.15.3",
+    "electron-vite": "5.0.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.11"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harnessdesk.local/schemas/test-profile.plugins.schema.json",
+  "title": "HarnessDeskApp test profile plugin baseline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "purpose", "localPlugins", "builtinPlugins", "dependencies", "bundles"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profile": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "localPlugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "source"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "builtinPlugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "source", "managedBy", "marketManaged", "userUninstallable"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "managedBy": { "type": "string", "const": "HarnessDeskApp" },
+          "marketManaged": { "type": "boolean", "const": false },
+          "userUninstallable": { "type": "boolean", "const": false }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "bundles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

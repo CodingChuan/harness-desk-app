@@ -1,0 +1,79 @@
+diff --git a/packages/client/ui-sidebar/src/client/SidebarRoot.module.css b/packages/client/ui-sidebar/src/client/SidebarRoot.module.css
+index c52291b..108f771 100644
+--- a/packages/client/ui-sidebar/src/client/SidebarRoot.module.css
++++ b/packages/client/ui-sidebar/src/client/SidebarRoot.module.css
+@@ -305,12 +305,14 @@
+ }
+ 
+ .settingsArea,
++.footerPrimaryArea,
+ .footerActions {
+   flex: none;
+   min-width: 0;
+   width: 100%;
+ }
+ 
++.footerPrimaryArea,
+ .footerActions {
+   display: flex;
+ }
+@@ -320,6 +322,7 @@
+ }
+ 
+ .collapsed .settingsArea,
++.collapsed .footerPrimaryArea,
+ .collapsed .footerActions {
+   display: flex;
+   justify-content: center;
+diff --git a/packages/client/ui-sidebar/src/client/SidebarRoot.tsx b/packages/client/ui-sidebar/src/client/SidebarRoot.tsx
+index a7ef74e..c84bab9 100644
+--- a/packages/client/ui-sidebar/src/client/SidebarRoot.tsx
++++ b/packages/client/ui-sidebar/src/client/SidebarRoot.tsx
+@@ -198,6 +198,10 @@ export function SidebarRoot({
+ 
+       {/* Footer actions stack above Settings in both sidebar widths. */}
+       <div className={css.footArea}>
++        {/* The primary seat owns its own row above the shared action lane. */}
++        <div className={css.footerPrimaryArea}>
++          {renderSlot('sidebar.footer.primary', { wide })}
++        </div>
+         <div className={css.footerActions}>
+           {renderSlot('sidebar.footer.action', { wide })}
+         </div>
+diff --git a/packages/client/ui-sidebar/src/client/contract/slots.ts b/packages/client/ui-sidebar/src/client/contract/slots.ts
+index 65f0102..3a5d419 100644
+--- a/packages/client/ui-sidebar/src/client/contract/slots.ts
++++ b/packages/client/ui-sidebar/src/client/contract/slots.ts
+@@ -39,6 +39,20 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
+      * The sidebar passes only its column state — it holds no settings state.
+      */
+     'sidebar.settings': { kind: 'single'; scope: 'root'; owner: SidebarSettingsOwnerProps }
++    /**
++     * A primary action seat at the sidebar foot, rendered on its own row
++     * above the shared footer-action lane (and above Settings). Declared by
++     * this package's 'sidebar' entry; a deployment occupant (for example a
++     * feature entry point) registers a single row. The occupant receives
++     * only the column state.
++     *
++     * ORDER CONSTRAINT: this seat must stay declared BEFORE
++     * 'sidebar.footer.action' in the shell's children table. A consumer
++     * plugin registers into both seats (primary preferred, action as the
++     * compatibility fallback) and relies on declaration-notification order
++     * to decline the fallback when this seat exists.
++     */
++    'sidebar.footer.primary': { kind: 'single'; scope: 'root'; owner: SidebarFooterActionOwnerProps }
+     /**
+      * Optional actions beside Settings at the sidebar foot. Declared by this
+      * package's 'sidebar' entry; each action receives only the column state.
+diff --git a/packages/client/ui-sidebar/src/client/index.ts b/packages/client/ui-sidebar/src/client/index.ts
+index 5b8ac28..a07c987 100644
+--- a/packages/client/ui-sidebar/src/client/index.ts
++++ b/packages/client/ui-sidebar/src/client/index.ts
+@@ -49,6 +49,7 @@ export function apply(ctx: ClientContext): void {
+         'sidebar.brand.name': { kind: 'single', scope: 'root' },
+         'sidebar.workspaces': { kind: 'single', scope: 'root' },
+         'sidebar.settings': { kind: 'single', scope: 'root' },
++        'sidebar.footer.primary': { kind: 'single', scope: 'root' },
+         'sidebar.footer.action': { kind: 'list', scope: 'root' },
+       },
+       inject: injectProps,

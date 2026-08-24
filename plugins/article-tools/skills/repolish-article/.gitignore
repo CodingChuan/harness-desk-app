@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local build and editor artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tmp
+*.swp
+
+# Build, cache, and rendered/image output directories
+build/
+dist/
+cache/
+caches/
+.cache/
+render/
+renders/
+image/
+images/
+output/
+outputs/

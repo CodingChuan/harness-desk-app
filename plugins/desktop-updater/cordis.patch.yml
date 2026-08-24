@@ -1,0 +1,5 @@
+# HarnessDeskApp owns this package; it is not a dsh-market entry.
+- insert:
+    - id: desktop-updater
+      name: '@harnessdesk/desktop-updater'
+      inject: []

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>HarnessDeskApp</title>
+  </head>
+  <body>
+    <main id="app" aria-live="polite">
+      <section class="surface">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <p class="eyebrow">HARNESSDESKAPP</p>
+        <h1>正在准备 Harness</h1>
+        <p id="status-message" class="status-message">正在启动本地 Agent 服务…</p>
+        <div id="progress" class="progress" role="progressbar" aria-label="启动进度">
+          <span></span>
+        </div>
+        <div id="failure" class="failure" hidden>
+          <p id="failure-message"></p>
+          <pre id="failure-details" hidden></pre>
+        </div>
+        <div class="actions">
+          <button id="retry" class="button primary" type="button" hidden>重新启动</button>
+          <button id="open-logs" class="button secondary" type="button">打开日志目录</button>
+        </div>
+        <details class="diagnostics">
+          <summary>诊断信息</summary>
+          <dl id="diagnostics-list"></dl>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

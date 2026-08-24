@@ -1,0 +1,52 @@
+{
+  "$schema": "./test-profile.plugins.schema.json",
+  "profile": "web",
+  "purpose": "Version-controlled baseline for the HarnessDeskApp development test profile and the embedded first-launch profile seed. The seed copies only the web project layout and plugin dependencies; user sessions, credentials, storage and personal settings are excluded.",
+  "localPlugins": [
+    {
+      "name": "dsh-repolish-article",
+      "version": "0.1.0",
+      "source": "plugins/article-tools"
+    }
+  ],
+  "builtinPlugins": [
+    {
+      "name": "@harnessdesk/desktop-updater",
+      "version": "0.1.1",
+      "source": "plugins/desktop-updater",
+      "managedBy": "HarnessDeskApp",
+      "marketManaged": false,
+      "userUninstallable": false
+    }
+  ],
+  "dependencies": {
+    "@linxin666/dsh-chat-recovery": "0.3.0",
+    "@linxin666/dsh-client-ui-community-plugins": "0.3.0",
+    "@linxin666/dsh-client-ui-git-graph": "0.3.0",
+    "@linxin666/dsh-client-ui-skill-explorer": "0.3.0",
+    "@linxin666/dsh-client-ui-task-board": "0.3.0",
+    "@liustack/modlens": "3.24.0",
+    "@mlgbnb/dsh-archive-manager": "1.0.7",
+    "dsh-better-sidebar": "0.15.2",
+    "dsh-cost-meter": "1.5.38",
+    "dsh-files": "0.3.0",
+    "dsh-scratchpad": "0.1.3",
+    "dshmarket": "1.20.2"
+  },
+  "bundles": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-web-app",
+    "dshmarket",
+    "@liustack/modlens",
+    "@linxin666/dsh-chat-recovery",
+    "@linxin666/dsh-client-ui-community-plugins",
+    "@linxin666/dsh-client-ui-git-graph",
+    "@linxin666/dsh-client-ui-skill-explorer",
+    "@linxin666/dsh-client-ui-task-board",
+    "@mlgbnb/dsh-archive-manager",
+    "dsh-better-sidebar",
+    "dsh-scratchpad",
+    "dsh-cost-meter",
+    "dsh-files"
+  ]
+}

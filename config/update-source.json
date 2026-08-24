@@ -1,0 +1,9 @@
+{
+  "provider": "gitee",
+  "owner": "mengchuanc",
+  "repo": "harness-desk-app",
+  "channel": "stable",
+  "checkOnStartup": true,
+  "assetPattern": "HarnessDeskApp-{version}-x64.exe",
+  "checksumPattern": "HarnessDeskApp-{version}-x64.exe.sha256"
+}
