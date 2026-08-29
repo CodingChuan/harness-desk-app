@@ -66,7 +66,7 @@ window.__ModuleLoader__.load({ id: "@harnessdesk/desktop-updater", factory: (req
       h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" } },
         h("div", null,
           h("div", { style: { fontWeight: 600, marginBottom: "4px" } }, "版本更新"),
-          h("div", { style: { opacity: 0.6, fontSize: "11px", marginBottom: "4px" } }, "更新源：Gitee Releases（公开仓库）"),
+          h("div", { style: { opacity: 0.6, fontSize: "11px", marginBottom: "4px" } }, "更新源：GitHub Releases（公开仓库）"),
           h("div", { style: { opacity: 0.72, fontSize: "12px" } },
             current.message || LABELS[current.state] || "更新状态未知",
             current.currentVersion ? ` · 当前版本 ${current.currentVersion}` : "",

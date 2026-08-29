@@ -4,7 +4,7 @@
   "description": "Windows desktop wrapper for DeepSeek Harness",
   "productName": "HarnessDeskApp",
   "author": "mengchuanc",
-  "homepage": "https://gitee.com/mengchuanc/harness-desk-app",
+  "homepage": "https://github.com/CodingChuan/harness-desk-app",
   "private": true,
   "main": "out/main/index.js",
   "scripts": {

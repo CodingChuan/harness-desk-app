@@ -41,7 +41,7 @@ Article Tools 是内置的科研工具，包含三个工作流：
 
 ## 安装和首次使用
 
-1. 从 Gitee Release 下载 Windows x64 安装包。
+1. 从 GitHub Release 下载 Windows x64 安装包。
 2. 双击安装包完成安装。
 3. 启动 HarnessDeskApp，按 Harness 页面提示配置模型和 API Key。
 4. 在设置中确认插件、市场和版本更新入口均可使用。
@@ -85,9 +85,9 @@ Article Tools 是内置的科研工具，包含三个工作流：
 - 桌面端：在“设置 → 版本更新”中检查新版 HarnessDeskApp。
 - 桌面端更新不会覆盖用户的 Profile、会话、模型配置或已安装插件。
 
-当前版本更新源为 Gitee：
+当前版本更新源为 GitHub：
 
-[mengchuanc/harness-desk-app](https://gitee.com/mengchuanc/harness-desk-app)
+[CodingChuan/harness-desk-app](https://github.com/CodingChuan/harness-desk-app)
 
 版本号使用三段式 SemVer，例如 `1.0.0`；用户看到的产品版本可称为 1.0。
 

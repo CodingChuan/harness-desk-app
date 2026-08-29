@@ -75,13 +75,13 @@ pnpm package:nsis
 
 ## 6. 版本更新发布
 
-- [ ] `config/update-source.json` 精确为 Gitee `provider=gitee`、`owner=mengchuanc`、`repo=harness-desk-app`，未包含 token 或私钥。
+- [ ] `config/update-source.json` 精确为 GitHub `provider=github`、`owner=CodingChuan`、`repo=harness-desk-app`，未包含 token 或私钥。
 - [ ] `package.json` 版本号、Git tag 和 Release 版本一致，tag 使用 `vX.Y.Z` 的 SemVer 格式。
 - [ ] 已执行 `pnpm package:nsis`，产物名称严格为 `HarnessDeskApp-<version>-x64.exe`。
 - [ ] Release 可选上传同名 `.sha256` 文件，内容包含安装包的 64 位 SHA-256。
-- [ ] Gitee 公开稳定通道 Release 不是 draft/prerelease；beta 通道的 prerelease 已明确标记。若切换 GitHub provider，保留同样的 Release 规则。
+- [ ] GitHub 公开稳定通道 Release 不是 draft/prerelease；beta 通道的 prerelease 已明确标记。若切换 Gitee provider，保留同样的 Release 规则。
 - [ ] 发布前已从当前测试 Profile 执行 `pnpm profile:seed`，并复核 seed 中的插件版本、bundles、Cordis patch 和布局；另用纯净 Profile 验证一次 `migrated-pure`、二次 `skipped-existing`。
-- [ ] 旧版本客户端可在“设置 → 版本更新”从 Gitee 检查、下载、校验并启动安装器；GitHub provider 兼容测试也通过。
+- [ ] 旧版本客户端可在“设置 → 版本更新”从 GitHub 检查、下载、校验并启动安装器；Gitee provider 兼容测试也通过。
 - [ ] 安装前 Harness 能正常停止，安装后 `%APPDATA%\HarnessDeskApp` 的 Profile、会话、配置和插件仍在。
 - [ ] 网络超时、Release 缺少 x64 资产、SHA-256 不匹配和开发模式安装请求均显示可理解错误，且不会覆盖旧版本。
 - [ ] 若未签名，发布说明已披露 SmartScreen 风险；正式发布前完成 Authenticode 签名和回滚演练。

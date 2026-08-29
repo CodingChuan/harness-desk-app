@@ -1,6 +1,6 @@
 {
-  "provider": "gitee",
-  "owner": "mengchuanc",
+  "provider": "github",
+  "owner": "CodingChuan",
   "repo": "harness-desk-app",
   "channel": "stable",
   "checkOnStartup": true,
